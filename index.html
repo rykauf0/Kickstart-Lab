@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Alpha Sprint Kickstart Lab</title>
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="bg-orb orb-1" aria-hidden="true"></div>
+  <div class="bg-orb orb-2" aria-hidden="true"></div>
+  <div class="bg-orb orb-3" aria-hidden="true"></div>
+  <div class="matrix-rain" aria-hidden="true"></div>
+  <div class="scanlines" aria-hidden="true"></div>
+
+  <main class="shell">
+    <div class="terminal-top">
+      <span class="dot"></span>
+      <span class="dot"></span>
+      <span class="dot"></span>
+      <p>alpha-sprint://kickstart-lab</p>
+    </div>
+    <section class="hero-head">
+      <div class="hero-copy">
+        <p class="eyebrow">AI Enablement Council</p>
+        <h1>How excited are you for the <span>Alpha Sprint Kickstart Lab</span>?</h1>
+        <p class="signal-row"><span class="signal-dot"></span>Sprint signal: live</p>
+        <p class="subhead">
+          Elite hackathon sprint for the AI Enablement Council. Confirm your excitement level to enter launch mode.
+        </p>
+      </div>
+      <aside class="mascot-wrap">
+        <div id="sprintMascot" class="mascot" data-state="idle" aria-label="Sprint mascot expression">
+          <div class="mascot-face">
+            <span class="brow brow-left"></span>
+            <span class="brow brow-right"></span>
+            <span class="eye eye-left"><span class="pupil"></span></span>
+            <span class="eye eye-right"><span class="pupil"></span></span>
+            <span class="mouth"></span>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <section class="button-arena" id="buttonArena">
+      <button id="veryExcitedBtn" class="btn btn-yes" type="button">
+        VERY EXCITED
+      </button>
+      <button id="notExcitedBtn" class="btn btn-no" type="button" tabindex="-1" aria-disabled="true">
+        NOT EXCITED
+      </button>
+    </section>
+
+    <p id="statusText" class="status" aria-live="polite">
+      > Select your excitement level.
+    </p>
+
+    <section class="countdown-card" aria-live="polite">
+      <p class="countdown-label">Time Until Kickoff</p>
+      <p class="countdown-time-note">Kickoff at 1:00 PM (local time)</p>
+      <div class="countdown-grid">
+        <div class="countdown-unit">
+          <span id="daysValue">00</span>
+          <small>Days</small>
+        </div>
+        <div class="countdown-unit">
+          <span id="hoursValue">00</span>
+          <small>Hours</small>
+        </div>
+        <div class="countdown-unit">
+          <span id="minutesValue">00</span>
+          <small>Minutes</small>
+        </div>
+        <div class="countdown-unit">
+          <span id="secondsValue">00</span>
+          <small>Seconds</small>
+        </div>
+      </div>
+      <p id="countdownTargetText" class="countdown-target"></p>
+    </section>
+  </main>
+
+  <section class="fx-stage" id="emojiStage" aria-hidden="true"></section>
+
+  <section id="excitedModal" class="modal-backdrop" aria-hidden="true">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-top">
+        <p id="modalTitle">Excitement Capture //</p>
+        <button id="modalCloseBtn" type="button" class="modal-close">X</button>
+      </div>
+      <form id="excitedForm" class="excited-form">
+        <label for="toolInput">What would you like to see a demo of next?</label>
+        <input
+          id="toolInput"
+          name="tool"
+          type="text"
+          maxlength="200"
+          required
+          autocomplete="off"
+          placeholder="e.g. Claude Code, Codex, MCP integration, OpenAI API key use, etc."
+        >
+
+        <div class="modal-actions">
+          <button type="submit" class="btn btn-submit">SUBMIT TO COUNCIL LOG</button>
+        </div>
+        <p id="formStatusText" class="form-status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+  <script src="./script.js"></script>
+</body>
+</html>

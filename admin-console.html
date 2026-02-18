@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Council Log Console</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #030a05;
+      --panel: #0a1710;
+      --line: #2d6e44;
+      --ink: #dafde6;
+      --muted: #9ecfb1;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: radial-gradient(circle at 20% 0%, #13341f, #030a05 58%);
+      color: var(--ink);
+      font-family: "IBM Plex Mono", Consolas, monospace;
+      min-height: 100vh;
+      padding: 1rem;
+    }
+    .shell {
+      max-width: 980px;
+      margin: 0 auto;
+      border: 1px solid var(--line);
+      background: rgba(10, 23, 16, 0.92);
+      border-radius: 8px;
+      padding: 0.8rem;
+    }
+    h1 {
+      margin: 0 0 0.65rem;
+      font-size: 1.05rem;
+      color: #97ffbf;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    .row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 0.45rem;
+      margin-bottom: 0.6rem;
+    }
+    input, button {
+      font-family: inherit;
+      font-size: 0.84rem;
+      border-radius: 2px;
+    }
+    input {
+      border: 1px solid #3f8a5b;
+      background: #07130c;
+      color: var(--ink);
+      padding: 0.5rem 0.55rem;
+    }
+    button {
+      border: 1px solid #60cc85;
+      background: #173726;
+      color: #dffff0;
+      padding: 0.5rem 0.85rem;
+      cursor: pointer;
+    }
+    .status {
+      margin: 0.3rem 0 0.6rem;
+      color: var(--muted);
+      font-size: 0.78rem;
+      min-height: 1rem;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.78rem;
+    }
+    th, td {
+      border: 1px solid #2a5e3e;
+      padding: 0.42rem;
+      vertical-align: top;
+      text-align: left;
+    }
+    th {
+      color: #9cffc1;
+      font-weight: 700;
+    }
+    .muted {
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <h1>Council Log Console</h1>
+    <div class="row">
+      <input id="adminKeyInput" type="password" placeholder="Enter ADMIN_KEY">
+      <button id="loadBtn" type="button">Load Entries</button>
+    </div>
+    <p id="statusText" class="status">This page is intentionally unlinked.</p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Tool</th>
+          <th>Use Case</th>
+          <th>Created</th>
+        </tr>
+      </thead>
+      <tbody id="rowsBody">
+        <tr>
+          <td colspan="4" class="muted">No data loaded yet.</td>
+        </tr>
+      </tbody>
+    </table>
+  </main>
+  <script src="./admin-console.js"></script>
+</body>
+</html>
